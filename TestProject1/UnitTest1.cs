@@ -1,13 +1,13 @@
 ﻿using NUnit.Framework.Legacy;
 
+using NUnit.Framework.Legacy;
+
 namespace TestProject1
 {
-    public class Tests
+    public class BasicTests   // ← antes era “Tests”
     {
         [SetUp]
-        public void Setup()
-        {
-        }
+        public void Setup() { }
 
         [TestCase(40)]
         [TestCase(0)]
@@ -16,12 +16,6 @@ namespace TestProject1
         public void TestMoveCreation(int poder)
         {
             var move = new Move("Water Gun", PokemonType.Water, Move.MoveType.Special, poder);
-
-            //ClassicAssert.True(move.BasePower > 0 && move.BasePower < 256);
-            //Assert.That(move.BasePower, Is.InRange(1, 255));
-            //Assert.That(move.BasePower, Is.GreaterThan(0).And.LessThan(256));
-            //Assert.That(move.BasePower, Is.AtLeast(1).And.AtMost(255));
-
             ClassicAssert.LessOrEqual(move.BasePower, 255);
             ClassicAssert.GreaterOrEqual(move.BasePower, 1);
         }

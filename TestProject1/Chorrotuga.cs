@@ -3,13 +3,9 @@
     public class Chorrotuga : Pokemon //Squirtle
 
     {
-        public Chorrotuga() : base("Chorrotuga", PokemonType.Water)
+        public Chorrotuga()
+            : base("Chorrotuga", 1, 49, 49, 65, 65, PokemonType.Water)
         {
-            Level = 1;
-            Attack = 49;
-            Defense = 49;
-            SpAttack = 65;
-            SpDefense = 65;
         }
     }
 }

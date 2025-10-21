@@ -29,10 +29,14 @@
 
         public Move[] Moves { get; set; }
 
-        public Pokemon(string name, PokemonType type, int level, int attack, int defense, int SpAtk, int SpDef)
+        //  Constructor general (1 o 2 tipos)
+        public Pokemon(string name, int level, int attack, int defense, int SpAtk, int SpDef, params PokemonType[] types)
         {
             Name = name;
-            Types.Add(type);
+
+            // Agrega todos los tipos que reciba
+            Types.AddRange(types);
+
             Level = level;
             Attack = attack;
             Defense = defense;
@@ -40,15 +44,10 @@
             SpDefense = SpDef;
         }
 
-        public Pokemon(string name, PokemonType type) : this(name, type, 1, 10, 10, 10, 10)
+        //  Constructor rápido para un solo tipo
+        public Pokemon(string name, PokemonType type)
+            : this(name, 1, 10, 10, 10, 10, type)
         {
-            //Name = name;
-            //Types.Add(type);
-            //Level = 1;
-            //Attack = 10;
-            //Defense = 10;
-            //SpAttack = 10;
-            //SpDefense = 10;
         }
     }
 }
